@@ -501,10 +501,22 @@ export class GdmLiveAudio extends LitElement {
       flex-direction: column;
     }
 
-    h2 {
-      color: #1a73e8;
-      margin-bottom: 1.5rem;
+    .logo-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .header-logo {
+      max-width: 140px;  /* Reduced from 200px by 30% */
+      height: auto;
+    }
+
+    .form-container h2 {
+      color: #202124;
+      margin: 0 0 24px 0;
       text-align: center;
+      font-size: 1.8rem;
     }
 
     h3 {
@@ -2040,7 +2052,12 @@ export class GdmLiveAudio extends LitElement {
       this.currentStep > 1 ? ((this.currentStep - 1) / 3) * 100 : 0;
     return html`
       <div class="form-container">
-        ${this.currentStep === 1 ? html`<h2>Create Phone Agent</h2>` : ''}
+        ${this.currentStep === 1 ? html`
+          <div class="logo-container">
+            <img src="https://utdrojtjfwjcvuzmkooj.supabase.co/storage/v1/object/public/content/Logoff.png" alt="Logo" class="header-logo">
+          </div>
+          <h2>Create Phone Agent</h2>
+        ` : ''}
         <div class="slideshow-container">
           ${SLIDES.map(
             (slide, index) => html`
@@ -2093,7 +2110,7 @@ export class GdmLiveAudio extends LitElement {
               >
                 <video controls autoplay>
                   <source
-                    src="https://storage.googleapis.com/gdm-authors/stablediffusion/2a61358b5e985b8c_619894672_1080p.mp4"
+                    src="https://utdrojtjfwjcvuzmkooj.supabase.co/storage/v1/object/public/content/Phoneagent.mp4"
                     type="video/mp4"
                   />
                   Your browser does not support the video tag.
@@ -2560,6 +2577,9 @@ export class GdmLiveAudio extends LitElement {
   renderLibrary() {
     return html`
       <div class="library-container">
+        <div class="logo-container">
+          <img src="https://utdrojtjfwjcvuzmkooj.supabase.co/storage/v1/object/public/content/Logoff.png" alt="Logo" class="header-logo">
+        </div>
         <div class="library-header">
           <h2>My Voice Agents</h2>
         </div>
@@ -2631,7 +2651,12 @@ export class GdmLiveAudio extends LitElement {
                   >
                     Dashboard
                   </button>
-                  <button class="card-btn-assign">Assign Number</button>
+                  <button 
+                    class="card-btn-assign"
+                    @click=${() => window.open('https://buy.stripe.com/bJe5kD3eAaExgzH6R4eEo1h', '_blank')}
+                  >
+                    Assign Number
+                  </button>
                 </div>
               </div>
             `,
